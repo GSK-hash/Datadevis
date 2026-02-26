@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Data Devi's | Making Your Growth Easy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#f0c040;--gold2:#f7d96a;--deep:#0a0a0f;--dark:#10101a;--card:#1a1a2e;--text:#e8e8f0;--muted:#7a7a9a;--accent:#ff5f6d;--cyan:#00d4c8;--white:#ffffff;--wa:#25D366;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--deep);color:var(--text);overflow-x:hidden;cursor:none;}
+.cursor,.cursor-follower{pointer-events:none;position:fixed;border-radius:50%;transform:translate(-50%,-50%);}
+.cursor{width:14px;height:14px;background:var(--gold);z-index:100000;mix-blend-mode:difference;transition:transform .1s;}
+.cursor-follower{width:40px;height:40px;border:1.5px solid var(--gold);z-index:99999;transition:transform .18s ease,opacity .3s;opacity:.5;}
+@media(hover:none){.cursor,.cursor-follower{display:none;}body{cursor:auto;}}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5;}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;z-index:2000;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .1s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,10,15,.7);border-bottom:1px solid rgba(240,192,64,.1);transition:padding .4s,background .4s;}
+nav.scrolled{padding:13px 60px;background:rgba(10,10,15,.97);}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--white);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:34px;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.05em;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--gold);color:var(--deep);padding:10px 22px;border-radius:30px;font-family:'Syne',sans-serif;font-weight:700;font-size:.84rem;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(240,192,64,.4);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,15,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px;backdrop-filter:blur(20px);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--muted);text-decoration:none;transition:color .3s;}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-menu .mob-cta{background:var(--gold);color:var(--deep) !important;padding:14px 42px;border-radius:40px;font-size:1.1rem !important;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:120px 60px 140px;}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(240,192,64,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 80% 70%,rgba(0,212,200,.05) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(255,95,109,.05) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(240,192,64,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(240,192,64,.04) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
+@keyframes gridMove{0%{transform:perspective(800px) rotateX(30deg) translateY(0);}100%{transform:perspective(800px) rotateX(30deg) translateY(60px);}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+.orb1{width:500px;height:500px;background:rgba(240,192,64,.06);top:-100px;right:-150px;animation:float1 8s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:rgba(0,212,200,.05);bottom:-100px;left:-100px;animation:float2 10s ease-in-out infinite;}
+.orb3{width:300px;height:300px;background:rgba(255,95,109,.05);top:50%;left:50%;animation:float3 7s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes float3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.2)}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(240,192,64,.1);border:1px solid rgba(240,192,64,.25);padding:8px 20px;border-radius:30px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;animation:fadeInUp .8s .2s both;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,7vw,6.5rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:24px;animation:fadeInUp .8s .4s both;}
+.hero-title .line1{display:block;color:var(--white);}
+.hero-title .line2{display:block;color:var(--gold);}
+.hero-title .line3{display:block;color:var(--white);}
+.hero-tagline{font-size:1.05rem;color:var(--muted);font-weight:300;margin-bottom:12px;letter-spacing:.1em;text-transform:uppercase;animation:fadeInUp .8s .5s both;}
+.hero-sub{font-size:.97rem;color:var(--text);opacity:.7;max-width:580px;margin:0 auto 44px;line-height:1.7;animation:fadeInUp .8s .6s both;}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp .8s .7s both;}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep);padding:14px 32px;border-radius:40px;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .3s;box-shadow:0 4px 30px rgba(240,192,64,.35);display:inline-block;}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 40px rgba(240,192,64,.5);}
+.btn-outline{border:1.5px solid rgba(240,192,64,.4);color:var(--gold);padding:14px 32px;border-radius:40px;font-family:'Syne',sans-serif;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .3s;background:transparent;display:inline-block;}
+.btn-outline:hover{background:rgba(240,192,64,.08);border-color:var(--gold);transform:translateY(-3px);}
+.hero-stats{position:absolute;bottom:44px;left:60px;right:60px;display:flex;justify-content:center;gap:50px;z-index:2;animation:fadeInUp .8s 1s both;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--gold);line-height:1;}
+.stat-label{font-size:.73rem;color:var(--muted);letter-spacing:.06em;margin-top:4px;text-transform:uppercase;}
+
+/* MARQUEE */
+.marquee-section{background:var(--gold);padding:14px 0;overflow:hidden;position:relative;z-index:10;}
+.marquee-track{display:flex;animation:marquee 25s linear infinite;white-space:nowrap;}
+.marquee-item{font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;color:var(--deep);padding:0 26px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.marquee-item::after{content:'◆';opacity:.4;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION COMMONS */
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.section-label::before{content:'';width:32px;height:1px;background:var(--gold);}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3.1rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--white);}
+.section-title span{color:var(--gold);}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ABOUT */
+.about{padding:120px 60px;}
+.about-inner{max-width:1200px;margin:0 auto;}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-bottom:70px;}
+.about-visual{position:relative;}
+.about-card-main{background:var(--card);border:1px solid rgba(240,192,64,.15);border-radius:24px;padding:42px;position:relative;overflow:hidden;}
+.about-card-main::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--accent));}
+.about-icon{font-size:3rem;margin-bottom:16px;}
+.about-card-main h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:11px;}
+.about-card-main p{color:var(--muted);line-height:1.8;font-size:.91rem;}
+.about-float{position:absolute;right:-26px;bottom:-26px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:16px;padding:20px 26px;text-align:center;box-shadow:0 20px 60px rgba(240,192,64,.3);}
+.about-float-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--deep);line-height:1;}
+.about-float-text{font-size:.7rem;font-weight:600;color:var(--deep);opacity:.7;text-transform:uppercase;letter-spacing:.05em;}
+.about-text .section-title{margin-bottom:20px;}
+.about-desc{color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:26px;}
+.about-features{display:flex;flex-direction:column;gap:13px;margin-bottom:30px;}
+.feature-row{display:flex;align-items:flex-start;gap:13px;}
+.feature-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;box-shadow:0 0 10px rgba(240,192,64,.6);}
+.feature-row p{color:var(--muted);font-size:.91rem;line-height:1.6;}
+.feature-row strong{color:var(--text);}
+
+/* MISSION / VISION */
+.mv-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px;}
+.mv-box{background:var(--card);border:1px solid rgba(240,192,64,.12);border-radius:20px;padding:34px;position:relative;overflow:hidden;}
+.mv-box::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--gold);}
+.mv-icon{font-size:1.9rem;margin-bottom:12px;}
+.mv-box h4{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:9px;}
+.mv-box p{color:var(--muted);font-size:.88rem;line-height:1.7;}
+
+/* TEAM */
+.team-section{margin-top:70px;}
+.team-head{text-align:center;margin-bottom:36px;}
+.team-head h3{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+.team-head p{color:var(--muted);font-size:.91rem;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.team-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:30px 22px;text-align:center;transition:all .35s;}
+.team-card:hover{border-color:rgba(240,192,64,.25);transform:translateY(-6px);box-shadow:0 16px 50px rgba(0,0,0,.4);}
+.team-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--deep);margin:0 auto 14px;}
+.team-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.97rem;margin-bottom:3px;}
+.team-role{color:var(--gold);font-size:.78rem;letter-spacing:.04em;margin-bottom:9px;}
+.team-bio{color:var(--muted);font-size:.81rem;line-height:1.6;}
+
+/* SERVICES */
+.services{padding:120px 60px;background:var(--dark);}
+.services-inner{max-width:1200px;margin:0 auto;}
+.services-head{text-align:center;margin-bottom:56px;}
+.services-head .section-label{justify-content:center;}
+.services-head .section-label::before{display:none;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.service-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:32px;position:relative;overflow:hidden;transition:transform .4s,border-color .4s,box-shadow .4s;cursor:pointer;}
+.service-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(240,192,64,.07) 0%,transparent 60%);opacity:0;transition:opacity .4s;}
+.service-card:hover::before{opacity:1;}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(240,192,64,.3);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.service-num{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;color:rgba(240,192,64,.3);letter-spacing:.15em;margin-bottom:16px;}
+.service-icon{width:52px;height:52px;border-radius:14px;background:rgba(240,192,64,.1);border:1px solid rgba(240,192,64,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;transition:background .3s,transform .3s;}
+.service-card:hover .service-icon{background:rgba(240,192,64,.18);transform:scale(1.08);}
+.service-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:9px;line-height:1.3;}
+.service-card p{color:var(--muted);font-size:.86rem;line-height:1.7;}
+.service-arrow{position:absolute;right:24px;bottom:24px;width:32px;height:32px;border-radius:50%;background:rgba(240,192,64,.1);border:1px solid rgba(240,192,64,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem;transition:all .3s;}
+.service-card:hover .service-arrow{background:var(--gold);color:var(--deep);transform:rotate(45deg);}
+
+/* PROCESS */
+.process{padding:120px 60px;}
+.process-inner{max-width:1050px;margin:0 auto;}
+.process-head{text-align:center;margin-bottom:56px;}
+.process-head .section-label{justify-content:center;}
+.process-head .section-label::before{display:none;}
+.process-steps{display:flex;flex-direction:column;position:relative;}
+.process-steps::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--cyan),var(--accent),transparent);}
+.process-step{display:flex;gap:36px;align-items:flex-start;padding:26px 0;}
+.step-num{width:56px;height:56px;border-radius:50%;flex-shrink:0;background:var(--card);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--gold);position:relative;z-index:1;box-shadow:0 0 20px rgba(240,192,64,.2);}
+.step-content{padding-top:10px;}
+.step-content h3{font-family:'Syne',sans-serif;font-size:1.08rem;font-weight:700;color:var(--white);margin-bottom:7px;}
+.step-content p{color:var(--muted);font-size:.88rem;line-height:1.7;max-width:600px;}
+
+/* WHY US */
+.why{padding:120px 60px;background:var(--dark);}
+.why-inner{max-width:1200px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:56px;}
+.why-cards{display:flex;flex-direction:column;gap:16px;}
+.why-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;display:flex;gap:16px;transition:all .3s;border-left:3px solid transparent;}
+.why-card:hover{border-left-color:var(--gold);transform:translateX(6px);}
+.why-card-icon{font-size:1.6rem;flex-shrink:0;margin-top:2px;}
+.why-card h4{font-family:'Syne',sans-serif;font-size:.94rem;font-weight:700;color:var(--white);margin-bottom:4px;}
+.why-card p{color:var(--muted);font-size:.84rem;line-height:1.6;}
+.why-visual{background:var(--card);border:1px solid rgba(240,192,64,.15);border-radius:24px;padding:42px 34px;text-align:center;position:sticky;top:100px;overflow:hidden;}
+.why-visual::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:rgba(240,192,64,.05);filter:blur(60px);}
+.globe-icon{font-size:4.2rem;margin-bottom:18px;display:block;animation:spinSlow 20s linear infinite;}
+@keyframes spinSlow{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.why-visual h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:9px;}
+.why-visual p{color:var(--muted);line-height:1.7;margin-bottom:26px;font-size:.9rem;}
+.world-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.world-stat{background:rgba(240,192,64,.06);border-radius:12px;padding:16px;border:1px solid rgba(240,192,64,.12);}
+.world-stat .n{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold);}
+.world-stat .l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
+
+/* TESTIMONIALS */
+.testimonials{padding:120px 60px;}
+.testimonials-inner{max-width:1200px;margin:0 auto;}
+.testimonials-head{text-align:center;margin-bottom:50px;}
+.testimonials-head .section-label{justify-content:center;}
+.testimonials-head .section-label::before{display:none;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.testi-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:32px;position:relative;transition:all .3s;}
+.testi-card:hover{border-color:rgba(240,192,64,.2);transform:translateY(-4px);}
+.testi-stars{color:var(--gold);font-size:.8rem;letter-spacing:3px;margin-bottom:16px;}
+.testi-text{color:var(--text);line-height:1.8;font-size:.9rem;margin-bottom:22px;font-style:italic;opacity:.85;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;color:var(--deep);}
+.testi-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.9rem;}
+.testi-role{color:var(--muted);font-size:.76rem;}
+.quote-mark{position:absolute;top:20px;right:24px;font-size:3.5rem;color:rgba(240,192,64,.08);font-family:Georgia,serif;line-height:1;}
+
+/* CONTACT */
+.contact-section{padding:120px 60px;background:var(--dark);}
+.contact-inner{max-width:1200px;margin:0 auto;}
+.contact-head{text-align:center;margin-bottom:56px;}
+.contact-head .section-label{justify-content:center;}
+.contact-head .section-label::before{display:none;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:20px;}
+.cinfo-box{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:all .3s;}
+.cinfo-box:hover{border-color:rgba(240,192,64,.2);transform:translateX(5px);}
+.cinfo-icon{font-size:1.5rem;flex-shrink:0;}
+.cinfo-title{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.92rem;margin-bottom:5px;}
+.cinfo-val{color:var(--muted);font-size:.86rem;line-height:1.6;}
+.cinfo-val a{color:var(--gold);text-decoration:none;}
+.cinfo-val a:hover{text-decoration:underline;}
+.map-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(240,192,64,.15);margin-top:4px;}
+.map-wrap iframe{display:block;width:100%;height:210px;border:none;filter:grayscale(30%) contrast(1.1);}
+.contact-form-box{background:var(--card);border:1px solid rgba(240,192,64,.15);border-radius:24px;padding:42px;position:relative;overflow:hidden;}
+.contact-form-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan));}
+.contact-form-box h3{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:7px;}
+.form-sub{color:var(--muted);font-size:.86rem;margin-bottom:26px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:7px;margin-top:14px;}
+.form-group label{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 15px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.91rem;transition:border-color .3s,box-shadow .3s;outline:none;width:100%;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(240,192,64,.5);box-shadow:0 0 0 3px rgba(240,192,64,.08);}
+.form-group select option{background:var(--deep);color:var(--text);}
+.form-group textarea{resize:vertical;min-height:105px;}
+.form-submit{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep);padding:15px 30px;border-radius:40px;font-family:'Syne',sans-serif;font-weight:700;font-size:.93rem;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(240,192,64,.3);margin-top:20px;}
+.form-submit:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(240,192,64,.5);}
+.form-success{display:none;text-align:center;padding:40px 16px;}
+.form-success .tick{font-size:3.5rem;margin-bottom:14px;}
+.form-success h4{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--gold);margin-bottom:8px;}
+.form-success p{color:var(--muted);font-size:.88rem;line-height:1.7;}
+
+/* CTA */
+.cta-section{padding:90px 60px;text-align:center;}
+.cta-inner{max-width:800px;margin:0 auto;}
+.cta-box{background:linear-gradient(135deg,rgba(240,192,64,.08) 0%,rgba(0,212,200,.05) 100%);border:1px solid rgba(240,192,64,.2);border-radius:28px;padding:65px 48px;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(240,192,64,.03),transparent 30%);animation:rotate 8s linear infinite;}
+@keyframes rotate{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.cta-box h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,4vw,2.7rem);font-weight:800;color:var(--white);margin-bottom:16px;position:relative;z-index:1;}
+.cta-box h2 span{color:var(--gold);}
+.cta-box p{color:var(--muted);font-size:.97rem;line-height:1.7;margin-bottom:34px;position:relative;z-index:1;}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+
+/* WHATSAPP */
+.wa-float{position:fixed;bottom:28px;right:26px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.wa-bubble{background:var(--white);border-radius:12px;padding:9px 14px;font-size:.8rem;color:#333;box-shadow:0 4px 20px rgba(0,0,0,.2);white-space:nowrap;opacity:0;transform:translateX(10px);transition:all .3s;pointer-events:none;}
+.wa-float:hover .wa-bubble{opacity:1;transform:translateX(0);}
+.wa-btn{width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 30px rgba(37,211,102,.4);text-decoration:none;transition:all .3s;animation:waPulse 2.5s ease-in-out infinite;}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 10px 40px rgba(37,211,102,.6);}
+.wa-btn svg{width:28px;height:28px;fill:white;}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 30px rgba(37,211,102,.4)}50%{box-shadow:0 6px 50px rgba(37,211,102,.7),0 0 0 8px rgba(37,211,102,.1)}}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid rgba(255,255,255,.06);padding:65px 60px 36px;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:46px;margin-bottom:46px;}
+.footer-brand .nav-logo{font-size:1.6rem;display:block;margin-bottom:13px;}
+.footer-brand p{color:var(--muted);line-height:1.7;font-size:.86rem;margin-bottom:22px;}
+.socials{display:flex;gap:9px;flex-wrap:wrap;}
+.social-btn{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);text-decoration:none;transition:all .3s;}
+.social-btn:hover{background:var(--gold);color:var(--deep);border-color:var(--gold);transform:translateY(-3px);}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:16px;font-size:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:.84rem;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:26px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-bottom p{color:var(--muted);font-size:.78rem;}
+.footer-bottom span{color:var(--gold);}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:1024px){
+  .about-split,.why-grid,.contact-grid{grid-template-columns:1fr;}
+  .mv-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+}
+@media(max-width:900px){
+  nav{padding:15px 18px;}
+  nav.scrolled{padding:11px 18px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:88px 18px 130px;}
+  .hero-stats{bottom:18px;left:18px;right:18px;gap:16px;}
+  .about,.services,.process,.why,.testimonials,.contact-section,.cta-section{padding:72px 18px;}
+  .form-row{grid-template-columns:1fr;}
+  footer{padding:48px 18px 28px;}
+  .footer-grid{grid-template-columns:1fr;gap:24px;}
+  .hero-title{font-size:2.3rem;}
+  .cta-box{padding:38px 18px;}
+  .wa-float{bottom:18px;right:14px;}
+  .about-float{display:none;}
+}
+@media(max-width:480px){
+  .stat-num{font-size:1.4rem;}
+  .hero-stats{gap:12px;}
+  .btn-primary,.btn-outline{padding:13px 24px;font-size:.84rem;}
+  .hero-badge{font-size:.7rem;padding:7px 14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-bubble">💬 Chat with us on WhatsApp!</div>
+  <a class="wa-btn" href="https://wa.me/919849132007?text=Hi%20Data%20Devi's!%20I%20am%20interested%20in%20your%20branding%20services." target="_blank" rel="noopener" aria-label="WhatsApp Chat">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.82.736 5.469 2.023 7.773L0 32l8.43-2.007A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.766-1.85l-.484-.29-5.003 1.192 1.215-4.869-.316-.5A13.271 13.271 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.87c-.398-.2-2.355-1.162-2.72-1.295-.364-.132-.63-.199-.896.2-.265.398-1.03 1.295-1.263 1.561-.232.265-.465.298-.863.1-.398-.2-1.681-.62-3.202-1.978-1.183-1.057-1.982-2.363-2.215-2.761-.232-.399-.025-.614.175-.812.18-.179.398-.465.597-.697.2-.232.265-.399.398-.664.133-.265.066-.498-.033-.697-.1-.2-.896-2.16-1.228-2.957-.324-.776-.652-.67-.896-.683l-.764-.013c-.265 0-.697.1-1.062.498-.364.398-1.393 1.361-1.393 3.32 0 1.96 1.426 3.853 1.625 4.119.2.265 2.806 4.284 6.797 6.012.95.41 1.69.654 2.267.838.952.302 1.819.26 2.504.157.763-.114 2.355-.963 2.688-1.893.332-.93.332-1.727.232-1.893-.1-.165-.365-.265-.763-.465z"/></svg>
+  </a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Data <span>Devi's</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+  <button class="hamburger" id="hamburger" aria-label="Open Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#process" onclick="closeMob()">Process</a>
+  <a href="#why" onclick="closeMob()">Why Us</a>
+  <a href="#testimonials" onclick="closeMob()">Clients</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#contact" class="mob-cta" onclick="closeMob()">Get Started 🚀</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Full-Service Branding Agency · Worldwide</div>
+    <h1 class="hero-title">
+      <span class="line1">Transform Your</span>
+      <span class="line2">Digital Presence</span>
+      <span class="line3">Into Impact.</span>
+    </h1>
+    <p class="hero-tagline">Making Your Growth Easy</p>
+    <p class="hero-sub">Data Devi's is a full-service branding & digital communication agency helping brands grow with clarity and creativity across the globe.</p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Let's Talk →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" data-target="500">0+</div><div class="stat-label">Brands Served</div></div>
+    <div class="stat"><div class="stat-num" data-target="50">0+</div><div class="stat-label">Countries</div></div>
+    <div class="stat"><div class="stat-num" data-target="98">0</div><div class="stat-label">% Satisfaction</div></div>
+    <div class="stat"><div class="stat-num" data-target="8">0+</div><div class="stat-label">Years Exp.</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Content Creation</span><span class="marquee-item">SEO &amp; Google Ads</span><span class="marquee-item">Social Media Strategy</span><span class="marquee-item">Analytics &amp; ROI</span><span class="marquee-item">Web Development</span><span class="marquee-item">Marketing Automation</span><span class="marquee-item">Digital Strategy</span><span class="marquee-item">Film Production</span><span class="marquee-item">Personal Branding</span>
+    <span class="marquee-item">Content Creation</span><span class="marquee-item">SEO &amp; Google Ads</span><span class="marquee-item">Social Media Strategy</span><span class="marquee-item">Analytics &amp; ROI</span><span class="marquee-item">Web Development</span><span class="marquee-item">Marketing Automation</span><span class="marquee-item">Digital Strategy</span><span class="marquee-item">Film Production</span><span class="marquee-item">Personal Branding</span>
+  </div>
+</div>
+
+<!-- ABOUT US -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-split">
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="about-icon">🎯</div>
+          <h3>Where Data Meets Creativity</h3>
+          <p>We bridge the gap between data intelligence and creative storytelling. Every campaign we craft is backed by analytics and driven by emotion — because great brands need both.</p>
+          <br/>
+          <p style="color:var(--muted);font-size:.86rem;line-height:1.8;">Our multidisciplinary team of strategists, designers, writers, and engineers collaborate to deliver brand experiences that look stunning AND perform measurably.</p>
+        </div>
+        <div class="about-float">
+          <div class="about-float-num">DD</div>
+          <div class="about-float-text">Data Devi's™</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">We Build Brands That <span>Speak Louder</span></h2>
+        <p class="about-desc">Data Devi's is a full-service branding and digital communication agency helping brands grow with clarity and creativity. From social media and content to film production and personal branding, we transform digital presence into impactful brand stories.</p>
+        <div class="about-features">
+          <div class="feature-row"><div class="feature-dot"></div><p><strong>Strategy-first approach</strong> — Every campaign starts with deep research before a single pixel is created.</p></div>
+          <div class="feature-row"><div class="feature-dot"></div><p><strong>Creative excellence</strong> — Design and content that commands attention and builds lasting impressions.</p></div>
+          <div class="feature-row"><div class="feature-dot"></div><p><strong>Measurable results</strong> — We track ROI obsessively so your investment always pays forward.</p></div>
+          <div class="feature-row"><div class="feature-dot"></div><p><strong>Global reach, local intelligence</strong> — Serving clients across 50+ countries with localized strategies.</p></div>
+        </div>
+        <a href="#contact" class="btn-primary">Work With Us →</a>
+      </div>
+    </div>
+
+    <!-- Mission + Vision -->
+    <div class="mv-row reveal">
+      <div class="mv-box">
+        <div class="mv-icon">🚀</div>
+        <h4>Our Mission</h4>
+        <p>To empower businesses worldwide with bold, data-driven branding and digital strategies that turn visibility into loyalty and clicks into customers — making your growth genuinely easy.</p>
+      </div>
+      <div class="mv-box">
+        <div class="mv-icon">🔭</div>
+        <h4>Our Vision</h4>
+        <p>To be the world's most trusted creative-technology agency — where every brand we touch becomes a recognized market leader through authenticity, innovation, and impact.</p>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="team-section reveal">
+      <div class="team-head">
+        <h3>Meet the <span style="color:var(--gold)">Minds</span> Behind DD</h3>
+        <p>A passionate crew of strategists, creatives &amp; technologists — united by one goal: your growth.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">DD</div>
+          <div class="team-name">Devi Priyadas Satyanand</div>
+          <div class="team-role">Founder &amp; CEO</div>
+          <p class="team-bio">Visionary brand strategist with 10+ years transforming businesses through data-led creativity.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--cyan),var(--gold))">AK</div>
+          <div class="team-name">Sravan Kumar</div>
+          <div class="team-role">Head of Digital Strategy</div>
+          <p class="team-bio">Performance marketing expert driving measurable ROI across Google, Meta, and beyond.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,var(--accent),#ff9f7f)">PM</div>
+          <div class="team-name">Devi</div>
+          <div class="team-role">Creative Director</div>
+          <p class="team-bio">Award-winning designer crafting visual identities that stop thumbs and start conversations.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#7c3aed,var(--cyan))">RS</div>
+          <div class="team-name">Sanjay</div>
+          <div class="team-role">Tech Lead</div>
+          <p class="team-bio">Full-stack engineer building lightning-fast web &amp; mobile experiences that convert.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-head reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p style="color:var(--muted);margin-top:12px;font-size:.94rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;">Everything your brand needs to thrive in the digital age — under one roof, delivered worldwide.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-num">01</div><div class="service-icon">✍️</div><h3>Content Creation</h3><p>Compelling stories, blogs, videos and visuals that captivate your audience and convert browsers into loyal customers.</p><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-num">02</div><div class="service-icon">🔍</div><h3>SEO &amp; Google Ads</h3><p>Dominate search rankings and drive qualified traffic with precision SEO strategies and high-performance paid campaigns.</p><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-num">03</div><div class="service-icon">📱</div><h3>Social Media Strategy</h3><p>Build communities, amplify reach, and turn social channels into powerful engines for brand growth and engagement.</p><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-num">04</div><div class="service-icon">📊</div><h3>Analytics &amp; ROI Tracking</h3><p>Deep-dive data insights that reveal what's working and exactly how to optimize for maximum returns on every rupee.</p><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-num">05</div><div class="service-icon">💻</div><h3>Web &amp; Mobile App Development</h3><p>Beautifully engineered digital products — from lightning-fast websites to full-scale mobile applications.</p><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-num">06</div><div class="service-icon">⚙️</div><h3>Marketing Automation</h3><p>Smart workflows that nurture leads, retain customers, and scale your marketing effortlessly around the clock.</p><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-num">07</div><div class="service-icon">🧭</div><h3>Digital Strategy &amp; Consulting</h3><p>Expert guidance to align your digital roadmap with business goals — clear direction, bold execution, measurable growth.</p><div class="service-arrow">→</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-head reveal">
+      <div class="section-label">How We Work</div>
+      <h2 class="section-title">Our <span>Process</span></h2>
+      <p style="color:var(--muted);margin-top:12px;font-size:.94rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">A proven 5-step framework that transforms your vision into measurable brand success.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step"><div class="step-num">01</div><div class="step-content"><h3>Discovery &amp; Brand Audit</h3><p>We dive deep into your business, audience, competitors, and current digital footprint. No assumptions — pure data and conversations.</p></div></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-content"><h3>Strategy Blueprint</h3><p>A comprehensive digital strategy tailored to your goals — channel selection, messaging, budget allocation, and KPIs.</p></div></div>
+      <div class="process-step"><div class="step-num">03</div><div class="step-content"><h3>Creative Production</h3><p>Stunning design, compelling content, engaging video, and captivating campaigns that resonate with your exact audience.</p></div></div>
+      <div class="process-step"><div class="step-num">04</div><div class="step-content"><h3>Launch &amp; Activation</h3><p>Precise execution across all digital channels — coordinated, on-brand, and timed for maximum impact.</p></div></div>
+      <div class="process-step"><div class="step-num">05</div><div class="step-content"><h3>Optimize &amp; Scale</h3><p>Data-driven iteration and continuous optimization to improve performance month over month — we scale what works.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="section-label">Why Choose DD</div>
+      <h2 class="section-title">The Data Devi's <span>Advantage</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-left why-cards">
+        <div class="why-card reveal"><div class="why-card-icon">🏆</div><div><h4>Proven Track Record</h4><p>500+ successful brand transformations across industries — with measurable, documented results that speak for themselves.</p></div></div>
+        <div class="why-card reveal"><div class="why-card-icon">🔬</div><div><h4>Data-Led Decisions</h4><p>Every creative choice is validated by data. We combine analytical rigor with artistic sensibility for campaigns that perform.</p></div></div>
+        <div class="why-card reveal"><div class="why-card-icon">⚡</div><div><h4>Agile &amp; Fast</h4><p>Rapid execution without compromising quality. Our agile teams move fast, adapt faster, and deliver results.</p></div></div>
+        <div class="why-card reveal"><div class="why-card-icon">🤝</div><div><h4>True Partnership</h4><p>We're not just a vendor — we're your brand's growth partner. Transparent communication and genuine investment in your success.</p></div></div>
+        <div class="why-card reveal"><div class="why-card-icon">🌐</div><div><h4>Global Capabilities</h4><p>Multi-lingual teams delivering localized strategies with global standards — your brand, speaking every market's language.</p></div></div>
+      </div>
+      <div class="why-right reveal">
+        <div class="why-visual">
+          <span class="globe-icon">🌍</span>
+          <h3>Serving Brands Worldwide</h3>
+          <p>From Hyderabad to Helsinki, New York to Nairobi — Data Devi's powers brand growth across every continent.</p>
+          <div class="world-stats">
+            <div class="world-stat"><div class="n">50+</div><div class="l">Countries</div></div>
+            <div class="world-stat"><div class="n">500+</div><div class="l">Brands</div></div>
+            <div class="world-stat"><div class="n">8+</div><div class="l">Years</div></div>
+            <div class="world-stat"><div class="n">98%</div><div class="l">Satisfaction</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-head reveal">
+      <div class="section-label">Client Stories</div>
+      <h2 class="section-title">What Our <span>Clients Say</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Data Devi's completely transformed our digital presence. Within 6 months, organic traffic tripled and brand recognition skyrocketed. They deliver confidence, not just results.</p>
+        <div class="testi-author"><div class="testi-avatar">AR</div><div><div class="testi-name">Arjun Reddy</div><div class="testi-role">CEO, TechVista Solutions · Hyderabad</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The social media strategy generated a 4x return on ad spend in the first quarter. The team is responsive, creative and genuinely cares about your brand's growth.</p>
+        <div class="testi-author"><div class="testi-avatar">SM</div><div><div class="testi-name">Sarah Mitchell</div><div class="testi-role">Marketing Director, GreenWave · UK</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">We hired DD for web development and got an entire brand overhaul. The website is stunning and our conversion rate improved by 280%. Best investment we've ever made.</p>
+        <div class="testi-author"><div class="testi-avatar">KA</div><div><div class="testi-name">Karim Al-Rashid</div><div class="testi-role">Founder, Luxe Commerce · UAE</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / GET STARTED -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-head reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Build Your Brand <span>Together</span></h2>
+      <p style="color:var(--muted);margin-top:12px;font-size:.94rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;">Fill in the form — our team responds within 24 hours with a free brand consultation.</p>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Contact Info + Map -->
+      <div class="contact-info">
+        <div class="cinfo-box reveal">
+          <div class="cinfo-icon">📍</div>
+          <div>
+            <div class="cinfo-title">Our Office</div>
+            <div class="cinfo-val">RamNagar, Musheerabad,<br>Hyderabad – 500 020<br>Telangana, India</div>
+          </div>
+        </div>
+        <div class="cinfo-box reveal">
+          <div class="cinfo-icon">📞</div>
+          <div>
+            <div class="cinfo-title">Call / WhatsApp</div>
+            <div class="cinfo-val"><a href="tel:+919849132007">+91 98491 32007</a><br><a href="https://wa.me/919849132007" target="_blank">Chat on WhatsApp →</a></div>
+          </div>
+        </div>
+        <div class="cinfo-box reveal">
+          <div class="cinfo-icon">📧</div>
+          <div>
+            <div class="cinfo-title">Email Us</div>
+            <div class="cinfo-val"><a href="mailto:hello@datadevis.com">hello@datadevis.com</a></div>
+          </div>
+        </div>
+        <div class="cinfo-box reveal">
+          <div class="cinfo-icon">🕐</div>
+          <div>
+            <div class="cinfo-title">Working Hours</div>
+            <div class="cinfo-val">Mon – Sat: 9:00 AM – 7:00 PM IST<br>Sunday: By Appointment</div>
+          </div>
+        </div>
+        <!-- EMBEDDED MAP -->
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.2108540943!2d78.49437487516476!3d17.42001200000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99dba1cf6fbd%3A0x8a0e44bf5e0c55e2!2sMusheerabad%2C%20Hyderabad%2C%20Telangana%20500020!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Data Devi's - RamNagar Musheerabad Hyderabad"></iframe>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="contact-form-box reveal">
+        <h3>Start Your Growth Journey 🚀</h3>
+        <p class="form-sub">Free brand audit included — no strings attached.</p>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" placeholder="Ravi" required/>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" placeholder="Kumar" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" placeholder="ravi@company.com" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp *</label>
+              <input type="tel" placeholder="+91 98000 00000" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Company / Brand Name</label>
+            <input type="text" placeholder="Your Company Name"/>
+          </div>
+          <div class="form-group">
+            <label>Service Interested In *</label>
+            <select required>
+              <option value="" disabled selected>Select a Service</option>
+              <option>Content Creation</option>
+              <option>SEO &amp; Google Ads</option>
+              <option>Social Media Strategy</option>
+              <option>Analytics &amp; ROI Tracking</option>
+              <option>Web &amp; Mobile App Development</option>
+              <option>Marketing Automation</option>
+              <option>Digital Strategy &amp; Consulting</option>
+              <option>Full Brand Package</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Monthly Budget Range</label>
+            <select>
+              <option value="" disabled selected>Select Budget</option>
+              <option>Under ₹25,000</option>
+              <option>₹25,000 – ₹75,000</option>
+              <option>₹75,000 – ₹2,00,000</option>
+              <option>₹2,00,000+</option>
+              <option>Let's Discuss</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Goals &amp; Message</label>
+            <textarea placeholder="Tell us about your business, current challenges, and what you'd like to achieve with Data Devi's..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">🚀 Send My Free Consultation Request</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="tick">🎉</div>
+          <h4>We've Got Your Message!</h4>
+          <p>Thank you for reaching out! Our team will contact you within <strong style="color:var(--gold)">24 hours</strong> with your free brand audit.<br><br>Meanwhile, WhatsApp us anytime at <a href="https://wa.me/919849132007" style="color:var(--gold)">+91 98491 32007</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-box reveal">
+      <h2>Ready to Make Your <span>Growth Easy?</span></h2>
+      <p>Join 500+ brands worldwide who've trusted Data Devi's. Let's build your brand stronger, smarter, and more visible — starting today.</p>
+      <div class="cta-buttons">
+        <a href="#contact" class="btn-primary">📩 Get Free Brand Audit</a>
+        <a href="https://wa.me/919849132007?text=Hi!%20I%20need%20a%20consultation." target="_blank" class="btn-outline">📞 Talk to Us · +91 98491 32007</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">Data <span>Devi's</span></a>
+      <p>A full-service branding and digital communication agency helping brands grow with clarity and creativity. Making Your Growth Easy — worldwide.</p>
+      <div class="socials">
+        <a class="social-btn" href="#" title="Instagram">📸</a>
+        <a class="social-btn" href="#" title="LinkedIn">💼</a>
+        <a class="social-btn" href="#" title="Twitter">🐦</a>
+        <a class="social-btn" href="#" title="YouTube">▶️</a>
+        <a class="social-btn" href="https://wa.me/919849132007" target="_blank" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Content Creation</a></li>
+        <li><a href="#services">SEO &amp; Google Ads</a></li>
+        <li><a href="#services">Social Media</a></li>
+        <li><a href="#services">Analytics &amp; ROI</a></li>
+        <li><a href="#services">Web Development</a></li>
+        <li><a href="#services">Automation</a></li>
+        <li><a href="#services">Consulting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#testimonials">Case Studies</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@datadevis.com">hello@datadevis.com</a></li>
+        <li><a href="tel:+919849132007">+91 98491 32007</a></li>
+        <li><a href="https://wa.me/919849132007" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#contact">RamNagar, Musheerabad, Hyderabad – 500 020</a></li>
+        <li><a href="#contact">Free Consultation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>Data Devi's</span>. All rights reserved. Making Your Growth Easy™</p>
+    <p>Designed with ❤️ in Hyderabad, India</p>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function aF(){fx+=(mx-fx)*.12;fy+=(my-fy)*.12;follower.style.left=fx+'px';follower.style.top=fy+'px';requestAnimationFrame(aF);})();
+document.querySelectorAll('a,button,.service-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';follower.style.opacity='.15';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';follower.style.opacity='.5';});
+});
+
+/* SERVICE GLOW */
+document.querySelectorAll('.service-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');});
+});
+
+/* SCROLL PROGRESS */
+const prog=document.getElementById('scrollProgress');
+window.addEventListener('scroll',()=>{prog.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';});
+
+/* NAV */
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+/* HAMBURGER */
+const ham=document.getElementById('hamburger'),mob=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+function closeMob(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';}
+
+/* REVEAL */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+/* COUNTERS */
+function animC(el,target){
+  let s=0;
+  const suffix=el.dataset.target==='98'?'%':'+';
+  const t=setInterval(()=>{s+=target/80;if(s>=target){s=target;clearInterval(t);}el.textContent=Math.floor(s)+suffix;},20);
+}
+const cobs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(n=>animC(n,parseInt(n.dataset.target)));cobs.unobserve(e.target);}
+}),{threshold:.5});
+document.querySelectorAll('.hero-stats').forEach(s=>cobs.observe(s));
+
+/* FORM SUBMIT */
+function submitForm(e){
+  e.preventDefault();
+  const form=document.getElementById('contactForm'),succ=document.getElementById('formSuccess');
+  form.style.opacity='0';form.style.transition='opacity .4s';
+  setTimeout(()=>{form.style.display='none';succ.style.display='block';},400);
+}
+</script>
+</body>
+</html>
